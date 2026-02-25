@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes: all;
+}
+
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+footer {
+  -webkit-font-smoothing: antialiased;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* stronger link contrast inside footer when using semi-transparent themes */
+footer .text-base-content\/:?\d* {
+  color: inherit;
+}
+
+/* High-contrast overrides */
+.high-contrast body, .high-contrast .min-h-screen {
+  background-color: #071428 !important;
+  color: #e6f2ff !important;
+}
+
+.high-contrast header.rounded-box, .high-contrast .rounded-box {
+  background-color: rgba(3, 18, 29, 0.95) !important;
+  border-color: rgba(255,255,255,0.06) !important;
+}
+
+.high-contrast h1, .high-contrast h2, .high-contrast h3, .high-contrast p, .high-contrast .label-text, .high-contrast .stat-title, .high-contrast .stat-desc {
+  color: #e6f2ff !important;
+}
+
+.high-contrast .badge, .high-contrast .btn, .high-contrast .input, .high-contrast .select {
+  color: #071428 !important;
+  background-color: #e6f2ff !important;
+}
+
+.high-contrast a, .high-contrast a:hover {
+  color: #9be2ff !important;
+}
+
+.high-contrast .pointer-events-none[style] {
+  opacity: 0.08 !important;
+}
+
+/* Strong footer contrast overrides */
+/* Footer should use theme colors; we match background via class on the element */
+
+/* Ensure decorative overlays don't hide footer text */
+.pointer-events-none.absolute[style] {
+  opacity: 0.06 !important;
+}
+
+/* Typewriter cursor styling to ensure visibility and smooth blink */
+.Typewriter__cursor {
+  color: currentColor;
+  opacity: 1;
+  display: inline-block;
+  margin-left: 0.25rem;
+  animation: tw-blink 1s steps(2, start) infinite;
+}
+
+@keyframes tw-blink {
+  50% { opacity: 0; }
+}
