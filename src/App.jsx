@@ -22,7 +22,7 @@ import {
 } from '@heroicons/react/24/solid'
 import Typewriter from 'typewriter-effect'
 
-const API_URL = 'https://randomuser.me/api/'
+const API_URL = '/randomuser-api'
 const NATIONALITIES = [
   'AU',
   'BR',
