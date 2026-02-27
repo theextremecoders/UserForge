@@ -668,7 +668,13 @@ function App() {
       if (natToUse.length > 0) params.nat = natToUse.join(',')
       if (keepSeed && seed.trim()) params.seed = seed.trim()
 
-      const response = await axios.get(API_URL, { params })
+      const response = await axios.get(API_URL, {
+        params,
+        paramsSerializer: (p) =>
+          Object.entries(p)
+            .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v).replace(/%2C/gi, ',')}`)
+            .join('&'),
+      })
       setUsers(response.data.results)
       setApiInfo({
         ...response.data.info,

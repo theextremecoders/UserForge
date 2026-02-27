@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/randomuser-api",
+      "destination": "https://randomuser.me/api/"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export default defineConfig({
       '/randomuser-api': {
         target: 'https://randomuser.me',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/randomuser-api/, '/api'),
+        rewrite: (path) => path.replace('/randomuser-api', '/api/'),
       },
     },
   },
